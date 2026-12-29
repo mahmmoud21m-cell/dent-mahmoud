@@ -145,7 +145,212 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';setTi
 let reg=false,flt='all',items=[],isAdmin=false;
 
 try{
-const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const app = initializeApp(cfg);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-onSnapshot(doc(db,"config","settings"),s=>{
-  const d=s.exists()?s.data():{},n=d.name||"Dent Mahmoud",c=d.color||"#0ea5e9",l=d.
+window.toggleMode = () => {
+  reg = !reg;
+  $('name-fg').classList.toggle('hidden', !reg);
+  $('auth-btn').textContent = reg ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+  $('auth-sw').textContent = reg ? 'عندك حساب بالفعل؟ سجل دخول' : 'معندكش حساب؟ اعمل حساب جديد';
+  $('auth-err').style.display = 'none';
+};
+
+window.handleAuth = async () => {
+  const email = $('auth-email').value.trim().toLowerCase();
+  const pass = $('auth-pass').value;
+  const name = $('auth-name').value.trim();
+  const err = $('auth-err');
+  err.style.display = 'none';
+
+  if (!email || !pass) {
+    err.textContent = 'اكتب البريد الإلكتروني وكلمة المرور';
+    err.style.display = 'block';
+    return;
+  }
+
+  try {
+    if (reg) {
+      if (!name) {
+        err.textContent = 'اكتب الاسم بالكامل';
+        err.style.display = 'block';
+        return;
+      }
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, 'users', cred.user.uid), {
+        name,
+        email,
+        banned: false,
+        createdAt: Date.now()
+      });
+      toast('تم إنشاء الحساب بنجاح!');
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (e) {
+    err.textContent = e.code === 'auth/email-already-in-use'
+      ? 'الإيميل ده مسجل بالفعل، جرب تسجل دخول'
+      : e.code === 'auth/invalid-credential'
+      ? 'البريد الإلكتروني أو كلمة المرور غلط'
+      : e.code === 'auth/weak-password'
+      ? 'كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل'
+      : 'حصل خطأ: ' + e.message;
+    err.style.display = 'block';
+  }
+};
+
+window.logout = () => signOut(auth);
+
+window.toggleAdmin = () => {
+  const isAdmOpen = !$('admin-view').classList.contains('hidden');
+  $('admin-view').classList.toggle('hidden', isAdmOpen);
+  $('student-view').classList.toggle('hidden', !isAdmOpen);
+};
+
+window.swTab = (t, el) => {
+  ['c', 'u', 's'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== t));
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+};
+
+window.setF = (f, el) => {
+  flt = f;
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  renderItems();
+};
+
+function renderItems() {
+  const list = flt === 'all' ? items : items.filter(i => i.type === flt);
+  $('grid').innerHTML = list.length ? list.map(i => `
+    <div class="card">
+      <div class="badge">${i.type === 'video' ? '🎥 فيديو' : i.type === 'pdf' ? '📄 PDF' : '🔗 رابط'}</div>
+      <div style="font-weight:800">${i.title || ''}</div>
+      <div style="font-size:13px;color:var(--m)">${i.desc || ''}</div>
+      <a href="${i.url}" target="_blank" class="btn btn-sm" style="text-align:center;text-decoration:none;margin-top:auto">فتح المحتوى</a>
+    </div>
+  `).join('') : '<p style="color:var(--m)">لا يوجد محتوى حالياً.</p>';
+
+  if (isAdmin) {
+    $('admin-items').innerHTML = items.length ? items.map(i => `
+      <div class="row">
+        <div><strong>${i.title}</strong><div style="font-size:11px;color:var(--m)">${i.type}</div></div>
+        <button class="btn btn-d btn-sm" onclick="delItem('${i.id}')">حذف</button>
+      </div>
+    `).join('') : '<p style="color:var(--m)">لا يوجد محتوى.</p>';
+  }
+}
+
+window.addItem = async () => {
+  const type = $('i-type').value;
+  const title = $('i-title').value.trim();
+  const desc = $('i-desc').value.trim();
+  const url = $('i-url').value.trim();
+  if (!title || !url) return toast('اكتب العنوان والرابط');
+  await addDoc(collection(db, 'items'), { type, title, desc, url, createdAt: Date.now() });
+  $('i-title').value = '';
+  $('i-desc').value = '';
+  $('i-url').value = '';
+  toast('تم نشر المحتوى!');
+};
+
+window.delItem = async (id) => {
+  if (confirm('حذف المحتوى ده؟')) {
+    await deleteDoc(doc(db, 'items', id));
+    toast('تم الحذف');
+  }
+};
+
+window.toggleBan = async (id, cur) => {
+  await updateDoc(doc(db, 'users', id), { banned: !cur });
+  toast(!cur ? 'تم الحظر' : 'تم فك الحظر');
+};
+
+window.saveSet = async () => {
+  await setDoc(doc(db, 'settings', 'main'), {
+    name: $('s-name').value.trim() || 'Dent Mahmoud',
+    color: $('s-color').value || '#0ea5e9',
+    logo: $('s-logo').value.trim(),
+    ht: $('s-ht').value.trim(),
+    hd: $('s-hd').value.trim(),
+    wa: $('s-wa').value.trim()
+  }, { merge: true });
+  toast('تم حفظ المظهر!');
+};
+
+onSnapshot(doc(db, 'settings', 'main'), snap => {
+  if (!snap.exists()) return;
+  const s = snap.data();
+  if (s.name) {
+    $('page-title').textContent = s.name + ' | المنصة التعليمية';
+    $('auth-brand').textContent = s.name;
+    $('hdr-brand').textContent = s.name;
+    $('s-name').value = s.name;
+  }
+  if (s.color) {
+    document.documentElement.style.setProperty('--p', s.color);
+    $('s-color').value = s.color;
+  }
+  if (s.logo) {
+    $('auth-logo').innerHTML = `<img src="${s.logo}">`;
+    $('hdr-logo').innerHTML = `<img src="${s.logo}">`;
+    $('s-logo').value = s.logo;
+  }
+  if (s.ht) { $('hero-t').textContent = s.ht; $('s-ht').value = s.ht; }
+  if (s.hd) { $('hero-d').textContent = s.hd; $('s-hd').value = s.hd; }
+  if (s.wa) {
+    $('wa-btn').href = 'https://wa.me/' + s.wa.replace(/\D/g, '');
+    $('s-wa').value = s.wa;
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    $('auth-screen').classList.remove('hidden');
+    $('app-shell').classList.add('hidden');
+    $('banned-screen').classList.add('hidden');
+    return;
+  }
+  isAdmin = (user.email || '').toLowerCase() === ADMIN.toLowerCase();
+  $('admin-btn').classList.toggle('hidden', !isAdmin);
+
+  onSnapshot(doc(db, 'users', user.uid), snap => {
+    const u = snap.data() || {};
+    if (u.banned && !isAdmin) {
+      $('auth-screen').classList.add('hidden');
+      $('app-shell').classList.add('hidden');
+      $('banned-screen').classList.remove('hidden');
+      return;
+    }
+    $('hdr-user').textContent = (isAdmin ? 'المشرف: ' : 'مرحباً: ') + (u.name || user.email);
+    $('auth-screen').classList.add('hidden');
+    $('banned-screen').classList.add('hidden');
+    $('app-shell').classList.remove('hidden');
+  });
+
+  onSnapshot(query(collection(db, 'items'), orderBy('createdAt', 'desc')), snap => {
+    items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderItems();
+  });
+
+  if (isAdmin) {
+    onSnapshot(collection(db, 'users'), snap => {
+      const users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      $('u-cnt').textContent = users.length;
+      $('admin-users').innerHTML = users.map(u => `
+        <div class="row">
+          <div><strong>${u.name || 'بدون اسم'}</strong><div style="font-size:11px;color:var(--m)">${u.email || ''}</div></div>
+          <button class="btn ${u.banned ? 'btn-ok' : 'btn-d'} btn-sm" onclick="toggleBan('${u.id}', ${!!u.banned})">${u.banned ? 'فك الحظر' : 'حظر'}</button>
+        </div>
+      `).join('');
+    });
+  }
+});
+
+} catch (e) {
+  console.error(e);
+}
+</script>
+</body>
+</html>
