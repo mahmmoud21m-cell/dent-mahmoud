@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة Dental Morphology - Deciduous Teeth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --accent: #0284c7;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.1rem;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .btn-clear {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 0.45rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-clear:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation Tabs / Sections */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            border-color: var(--primary);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .section-card.all-card::before {
+            background: var(--accent);
+        }
+
+        .section-card.mistakes-card::before {
+            background: var(--danger);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 20px;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .all-card .badge {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .mistakes-card .badge {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .progress-wrapper {
+            margin-top: auto;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .all-card .progress-fill {
+            background: var(--accent);
+        }
+
+        .mistakes-card .progress-fill {
+            background: var(--danger);
+        }
+
+        /* Quiz View */
+        .quiz-view {
+            display: none;
+        }
+
+        .quiz-top-bar {
+            background: var(--card);
+            padding: 1rem 1.2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-back {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.45rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            background: var(--border);
+        }
+
+        .quiz-title-group {
+            text-align: center;
+        }
+
+        .quiz-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+
+        .quiz-counter {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .jump-box {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .jump-box input {
+            width: 65px;
+            padding: 0.4rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .jump-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-jump {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .btn-jump:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 1.2rem;
+        }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .q-badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .q-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.6;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .option-btn {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-align: left;
+            width: 100%;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .option-letter {
+            background: var(--bg);
+            color: var(--text);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #7f1d1d;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-right: 5px solid var(--accent);
+        }
+
+        .explanation-box.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            color: var(--accent);
+        }
+
+        .explanation-text {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .btn-nav:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .btn-result {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-result:hover {
+            background: #0369a1;
+        }
+
+        /* Results Modal / Section */
+        .result-card {
+            display: none;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            max-width: 600px;
+            margin: 1rem auto;
+        }
+
+        .grade-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .grade-A { background: linear-gradient(135deg, #16a34a, #22c55e); }
+        .grade-B { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+        .grade-C { background: linear-gradient(135deg, #d97706, #fbbf24); }
+        .grade-D { background: linear-gradient(135deg, #ea580c, #fb923c); }
+        .grade-F { background: linear-gradient(135deg, #dc2626, #f87171); }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .stat-lbl {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: var(--success);
+        }
+
+        /* Summary Banner on Home */
+        .stats-banner {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .banner-item {
+            text-align: center;
+        }
+
+        .banner-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .banner-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 1.2rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #38bdf8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .question-card { padding: 1.2rem; }
+            .q-text { font-size: 1.05rem; }
+            .option-btn { padding: 0.8rem 1rem; font-size: 0.95rem; }
+            .nav-controls { flex-direction: column; }
+            .btn-nav, .btn-result { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="brand">
+            <h1>🦷 بنك أسئلة Dental Morphology</h1>
+            <p>Chapter 4: Deciduous Teeth | Dr. 3mmar MCQs</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-clear" onclick="clearAllData()">🗑️ مسح البيانات</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Home View -->
+    <div id="homeView">
+        <div class="stats-banner">
+            <div class="banner-item">
+                <div class="banner-num" id="totalQuestionsCount">60</div>
+                <div class="banner-text">إجمالي الأسئلة</div>
+            </div>
+            <div class="banner-item">
+                <div class="banner-num" id="totalAnsweredCount">0</div>
+                <div class="banner-text">تم حلها</div>
+            </div>
+            <div class="banner-item">
+                <div class="banner-num" style="color: var(--success);" id="totalCorrectCount">0</div>
+                <div class="banner-text">إجابات صحيحة</div>
+            </div>
+            <div class="banner-item">
+                <div class="banner-num" style="color: var(--danger);" id="totalMistakesCount">0</div>
+                <div class="banner-text">أخطائي</div>
+            </div>
+            <div class="banner-item">
+                <div class="banner-num" style="color: var(--accent);" id="overallPercent">0%</div>
+                <div class="banner-text">النسبة المئوية</div>
+            </div>
+        </div>
+
+        <div class="home-grid" id="sectionsGrid">
+            <!-- Generated dynamically by JS -->
+        </div>
+    </div>
+
+    <!-- Quiz View -->
+    <div id="quizView" class="quiz-view">
+        <div class="quiz-top-bar">
+            <button class="btn-back" onclick="goHome()">🏠 الرئيسية</button>
+            <div class="quiz-title-group">
+                <div class="quiz-title" id="currentSectionTitle">المحاضرة الأولى</div>
+                <div class="quiz-counter" id="questionCounter">سؤال 1 من 60</div>
+            </div>
+            <div class="jump-box">
+                <input type="number" id="jumpInput" min="1" placeholder="رقم">
+                <button class="btn-jump" onclick="jumpToQuestion()">انتقال</button>
+            </div>
+        </div>
+
+        <div id="quizContent">
+            <div class="question-card">
+                <div class="q-meta">
+                    <span class="q-badge" id="qOriginalNum">سؤال الملف #1</span>
+                    <span class="q-badge" id="qSectionTag" style="background:#e0f2fe; color:#0369a1;">المحاضرة الأولى</span>
+                </div>
+                <div class="q-text" id="qText">Question text here...</div>
+                <div class="options-list" id="optionsList"></div>
+                <div class="explanation-box" id="explanationBox">
+                    <div class="explanation-title">💡 سبب الإجابة الصحيحة:</div>
+                    <div class="explanation-text" id="explanationText"></div>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn-nav" id="prevBtn" onclick="prevQuestion()">➡️ السابق</button>
+                <button class="btn-result" onclick="showSectionResult()">📊 عرض النتيجة والتقدير</button>
+                <button class="btn-nav" id="nextBtn" onclick="nextQuestion()">التالي ⬅️</button>
+            </div>
+        </div>
+
+        <div id="emptyMistakes" class="empty-state" style="display:none;">
+            <h3>🎉 ممتاز! لا توجد أخطاء مسجلة</h3>
+            <p>أنت لم تخطئ في أي سؤال حتى الآن أو قمت بمسح البيانات.</p>
+            <br>
+            <button class="btn-nav" style="margin:auto;" onclick="goHome()">العودة للرئيسية</button>
+        </div>
+    </div>
+
+    <!-- Result View -->
+    <div id="resultView" class="result-card">
+        <h2 id="resultSectionTitle" style="margin-bottom:1rem;">نتيجة المحاضرة</h2>
+        <div class="grade-circle grade-A" id="resultGrade">A</div>
+        <h3 id="resultPercent" style="font-size:1.8rem; margin-bottom:0.3rem;">95%</h3>
+        <p id="resultMessage" style="color:var(--text-muted); margin-bottom:1rem;">أداء رائع جداً!</p>
+
+        <div class="result-stats">
+            <div class="stat-box">
+                <div class="stat-val" style="color:var(--success);" id="resCorrect">0</div>
+                <div class="stat-lbl">صحيح</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color:var(--danger);" id="resWrong">0</div>
+                <div class="stat-lbl">خطأ</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color:var(--accent);" id="resUnanswered">0</div>
+                <div class="stat-lbl">غير محلول</div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem;">
+            <button class="btn-nav" onclick="backToQuiz()">العودة للأسئلة</button>
+            <button class="btn-back" onclick="goHome()">القائمة الرئيسية</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    تطوير وتصميم: <strong>Mahmoud Mohamed</strong> | جميع الأسئلة والإجابات مأخوذة من ملف Dr. 3mmar MCQs (Chapter 4: Deciduous Teeth)
+</footer>
+
+<script>
+    // ==============================
+    // Questions Data (Strictly from McQ. deciduous.pdf & Answer Key on Page 8)
+    // ==============================
+    const RAW_QUESTIONS = [
+        // المحاضرة الأولى (General Features of Deciduous Teeth: Q1 - Q20)
+        {
+            id: 1,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "1- the total number of deciduous teeth is 20 as they have no premolar so their dental formula equal 10",
+            options: [
+                { key: "a", text: "true" },
+                { key: "b", text: "false" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - true): عدد الأسنان اللبنية الكلي 20 سناً لعدم وجود ضواحك (Premolars)، وبالتالي الصيغة السنية لنصف الفك (I 2/2, C 1/1, M 2/2) تساوي 10 أسنان."
+        },
+        {
+            id: 2,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "2- which of the following statements is true about the color of deciduous teeth relative to the color of permanent teeth",
+            options: [
+                { key: "a", text: "they are whiter (lighter) in color" },
+                { key: "b", text: "mor opaque" },
+                { key: "c", text: "less transparent" },
+                { key: "d", text: "all of the above" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - all of the above): الأسنان اللبنية أفتح لوناً (أكثر بياضاً)، وأكثر عتامة (more opaque)، وأقل شفافية (less transparent) مقارنة بالأسنان الدائمة."
+        },
+        {
+            id: 3,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "3- deciduous teeth................than permanent teeth due they are",
+            options: [
+                { key: "a", text: "darker - less mineralized" },
+                { key: "b", text: "lighter - more mineralized" },
+                { key: "c", text: "lighter - less mineralized" },
+                { key: "d", text: "darker - less mineralized" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - lighter - less mineralized): الأسنان اللبنية أفتح لوناً (lighter) لأن مينا الأسنان فيها أقل تمعدناً (less mineralized)."
+        },
+        {
+            id: 4,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "4- primary teeth are wide mesiodistal relative to...",
+            options: [
+                { key: "a", text: "their root length" },
+                { key: "b", text: "(crown length / cervicoincisal height)" },
+                { key: "c", text: "permanent teeth" },
+                { key: "d", text: "all" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b): الأسنان اللبنية عريضة أفقياً (mesiodistally) مقارنة بارتفاع التاج (crown length)."
+        },
+        {
+            id: 5,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "5- which of the following teeth has mesiodistal dimension greater than crown high",
+            options: [
+                { key: "a", text: "primary maxillary central incisor (upper A)" },
+                { key: "b", text: "primary maxillary first molar (upper D)" },
+                { key: "c", text: "both (a, b)" },
+                { key: "d", text: "non of the above." }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - both a, b): في كل من القاطع المركزي العلوي اللبني (Upper A) والضرس الأول العلوي اللبني (Upper D) يكون العرض (mesiodistal) أكبر من ارتفاع التاج."
+        },
+        {
+            id: 6,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "6- the crowns of deciduous teeth are........... relative to their root length",
+            options: [
+                { key: "a", text: "long" },
+                { key: "b", text: "equal" },
+                { key: "c", text: "short" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - short): تيجان الأسنان اللبنية قصيرة نسبياً مقارنة بطول جذورها."
+        },
+        {
+            id: 7,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "7- all of the following is true about deciduous teeth except...........",
+            options: [
+                { key: "a", text: "enamel is less mineralized and more permeable" },
+                { key: "b", text: "enamel easily worn downs" },
+                { key: "c", text: "crown is smaller than that of permanent teeth" },
+                { key: "d", text: "teeth are less constricted at cervix." }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d): العبارة الخاطئة هي أن الأسنان أقل تضيّقاً عند العنق، بل على العكس الأسنان اللبنية أكثر تضيّقاً بشكل واضح عند العنق (marked cervical constriction)."
+        },
+        {
+            id: 8,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "8- deciduous teeth are more sucepitible to pulp exposure because of their enamel and dentine are thin and their pulp is large relative to those of permanent",
+            options: [
+                { key: "a", text: "true" },
+                { key: "b", text: "false" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - true): الأسنان اللبنية أكثر عرضة لانكشاف العصب بسبب رقة طبقتي المينا والعاج وكبر حجم حجرة العصب نسبياً."
+        },
+        {
+            id: 9,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "9- which of the following is true about primary molars",
+            options: [
+                { key: "a", text: "rarely have buccal developmental grooves however just depression between cusps" },
+                { key: "b", text: "mesial and distal outline are bulge rather than gradual taper" },
+                { key: "c", text: "has marked cervical constriction to form bulbous or onion shape of the crown" },
+                { key: "d", text: "all of the above." }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - all of the above): جميع الصفات المذكورة تنطبق على الأضراس اللبنية."
+        },
+        {
+            id: 10,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "10- which of the following is true about the predecessors",
+            options: [
+                { key: "a", text: "wider occlusal table than permanent" },
+                { key: "b", text: "Enamel and dentine are relatively thicker than permanent" },
+                { key: "c", text: "Pulp cavity relatively larger than permanent." },
+                { key: "d", text: "less prominent cervical ridge." }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c): الأسنان اللبنية (predecessors) تتميز بأن حجرة العصب (Pulp cavity) أكبر نسبياً مقارنة بالأسنان الدائمة."
+        },
+        {
+            id: 11,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "11- all of the following is not present in deciduous anterior teeth except",
+            options: [
+                { key: "a", text: "perikymata (imbrication lines)" },
+                { key: "b", text: "narrow root mesiodistal" },
+                { key: "c", text: "mamelons" },
+                { key: "d", text: "developmental groove" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - narrow root mesiodistal): الأسنان الأمامية اللبنية تخلو من الماميلونز والبيريكيماتا والأخاديد التطورية، ولكن جذرها ضيق mesiodistally."
+        },
+        {
+            id: 12,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "12- which of the following is correct about primary upper central incisor",
+            options: [
+                { key: "a", text: "crown is long relative to root length" },
+                { key: "b", text: "outlines is less convex than that of permanent" },
+                { key: "c", text: "mesiodistal width is greater than cervicoincisal high" },
+                { key: "d", text: "all of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c): في القاطع المركزي العلوي اللبني يكون العرض (mesiodistal width) أكبر من الارتفاع (cervicoincisal height)."
+        },
+        {
+            id: 13,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "13- teeth that have no lingual inclination and poisoned In the jaw vertically are",
+            options: [
+                { key: "a", text: "primary lower incisors" },
+                { key: "b", text: "primary canines" },
+                { key: "c", text: "primary upper incisors" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - primary lower incisors): القواطع السفلية اللبنية تكون موضوعة بشكل عمودي في الفك بدون ميل لساني."
+        },
+        {
+            id: 14,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "14- all the following teeth have a tubercle except",
+            options: [
+                { key: "a", text: "mesiolingual cusp of permanent maxillary first molar" },
+                { key: "b", text: "mesiolingual cusp of primary maxillary second molar" },
+                { key: "c", text: "mesiolingual cusp of primary mandibular second molar" },
+                { key: "d", text: "lingual surface of upper canine." }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c): الضرس الثاني السفلي اللبني لا يحتوي على درنة (tubercle of Carabelli) على حدبته الميزيولينجوال."
+        },
+        {
+            id: 15,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "15- lingual tubercle present in",
+            options: [
+                { key: "a", text: "primary maxillary lateral incisor (upper B)" },
+                { key: "b", text: "primary maxillary canine (upper C)" },
+                { key: "c", text: "primary mandibular lateral incisor (lower B)" },
+                { key: "d", text: "primary mandibular canine (lower C)" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - primary maxillary canine): تتواجد الدرنة اللسانية (lingual tubercle) في الناب العلوي اللبني."
+        },
+        {
+            id: 16,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "16- the cusp tip of the maxillary primary canine is offset to the distal like which permanent tooth ?",
+            options: [
+                { key: "a", text: "maxillary canine" },
+                { key: "b", text: "mandibular canine" },
+                { key: "c", text: "maxillary first premolar" },
+                { key: "d", text: "mandibular first premolar" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - maxillary first premolar): قمة حدبة الناب العلوي اللبني منزاحة نحو الديستال (distal) مثل الضاحك الأول العلوي الدائم."
+        },
+        {
+            id: 17,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "17- all of the following statements is correct about primary molars except",
+            options: [
+                { key: "a", text: "has narrow and shallow occlusal table" },
+                { key: "b", text: "lack of buccal and lingual developmental grooves and lack of root trunk" },
+                { key: "c", text: "their crown is long cervicoocclusal and wide mesiodistal." },
+                { key: "d", text: "their roots are thin and appear long and flared" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c): تاج الأضراس اللبنية قصير (short cervico-occlusally) وليس طويلاً."
+        },
+        {
+            id: 18,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "18- a primary molars lack an identifiable.........",
+            options: [
+                { key: "a", text: "dentionenamel junction" },
+                { key: "b", text: "root trunk" },
+                { key: "c", text: "cervical line" },
+                { key: "d", text: "cervical ridge" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - root trunk): الأضراس اللبنية تفتقر لوجود جذع جذر واضح (root trunk) حيث تتفرع الجذور مباشرة من عند العنق."
+        },
+        {
+            id: 19,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "19- in the primary molars; the cervical ridge would stand out prominence on which molar and which surface",
+            options: [
+                { key: "a", text: "all molars - distobuccal" },
+                { key: "b", text: "first molar - mesiofacial (mesio-buccal)" },
+                { key: "c", text: "second molar - distofacial" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b): الحافة العنقية (cervical ridge) تكون بارزة جداً على السطح الـ mesiofacial/mesiobuccal للضرس الأول اللبني."
+        },
+        {
+            id: 20,
+            section: "lec1",
+            sectionName: "المحاضرة الأولى",
+            q: "20- which of the following is true about the roots of primary molars",
+            options: [
+                { key: "a", text: "thin and slender and appear long" },
+                { key: "b", text: "easily fractured during the extraction" },
+                { key: "c", text: "diverge to provide space for permanent sucessor" },
+                { key: "d", text: "all of the above" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - all of the above): جذور الأضراس اللبنية رفيعة وطويلة، وسهلة الكسر أثناء الخلع، ومتباعدة لتوفير مساحة لبرعم السن الدائم."
+        },
+
+        // المحاضرة الثانية (Eruption, Spaces & Molars Morphology: Q21 - Q40)
+        {
+            id: 21,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "21- the roots of primary mandibular second molar are flared (diverge) to allow space for the developing tooth bud of which permanent mandibular teeth ??",
+            options: [
+                { key: "a", text: "first molar" },
+                { key: "b", text: "first bicuspid" },
+                { key: "c", text: "second molar" },
+                { key: "d", text: "second tricuspid" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - second tricuspid): تتباعد جذور الضرس الثاني السفلي اللبني لتسمح بنمو برعم الضاحك الثاني السفلي الدائم (second premolar / second tricuspid)."
+        },
+        {
+            id: 22,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "22- the third mandibular primary tooth to be erupt in the oral cavity is",
+            options: [
+                { key: "a", text: "maxillary primary central incisor" },
+                { key: "b", text: "maxillary primary canine" },
+                { key: "c", text: "mandibular deciduous canine" },
+                { key: "d", text: "mandibular first primary molar" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - mandibular first primary molar): الترتيب في الفك السفلي: القاطع المركزي، ثم الرباعي، ثم الضرس الأول (A, B, D, C, E)."
+        },
+        {
+            id: 23,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "23- mandibular primary canine erupt before mandibular first primary molar",
+            options: [
+                { key: "a", text: "true" },
+                { key: "b", text: "false" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - false): الضرس الأول السفلي اللبني يبزغ قبل الناب السفلي اللبني."
+        },
+        {
+            id: 24,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "24- maxillary primary canine erupt before.........",
+            options: [
+                { key: "a", text: "maxillary first primary molar" },
+                { key: "b", text: "mandibular second primary molar" },
+                { key: "c", text: "maxillary second primary molar" },
+                { key: "d", text: "both (b & c)" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - both b & c): الناب العلوي اللبني يبزغ قبل الضرس الثاني السفلي والضرس الثاني العلوي."
+        },
+        {
+            id: 25,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "25- what is the predecessor of mandibular three cusp type premolar (Y-shape tricuspid)",
+            options: [
+                { key: "a", text: "has no predecessor" },
+                { key: "b", text: "mandibular first primary molar" },
+                { key: "c", text: "mandibular second permanent molar" },
+                { key: "d", text: "mandibular second primary molar" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - mandibular second primary molar): الضاحك الثاني السفلي (Y-shape) يحل محل الضرس الثاني السفلي اللبني."
+        },
+        {
+            id: 26,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "26- primate space is present mesial to primary upper canine and distal to primary lower canine",
+            options: [
+                { key: "a", text: "true" },
+                { key: "b", text: "false" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - true): مسافة البرايميت توجد أمام الناب العلوي اللبني وخلف الناب السفلي اللبني."
+        },
+        {
+            id: 27,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "27- primate space found between / function",
+            options: [
+                { key: "a", text: "distal to upper canine" },
+                { key: "b", text: "mesial to upper canine and distal to lower canine" },
+                { key: "c", text: "relief the crowding" },
+                { key: "d", text: "both (b & c)" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - both b & c): توجد مسافة البرايميت بين الأسنان اللبنية للمساعدة في تخفيف التزاحم (relief crowding)."
+        },
+        {
+            id: 28,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "28- which is true about leeway space",
+            options: [
+                { key: "a", text: "its larger in maxilla than mandible" },
+                { key: "b", text: "found during the eruption of permanent first and second molar" },
+                { key: "c", text: "larger in mandible than maxilla" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - larger in mandible than maxilla): مسافة الـ Leeway space أكبر في الفك السفلي مقارنة بالفك العلوي."
+        },
+        {
+            id: 29,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "29- all primary teeth resemble a permanent tooth except one doesn't resemble a permanent tooth",
+            options: [
+                { key: "a", text: "maxillary first molar" },
+                { key: "b", text: "mandibular first molar" },
+                { key: "c", text: "maxillary second molar" },
+                { key: "d", text: "mandibular second molar" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - mandibular first molar): الضرس الأول السفلي اللبني له شكل فريد ولا يشبه أي سن آخر سواء لبني أو دائم."
+        },
+        {
+            id: 30,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "30- all of the following primary molars teeth resemble the permanent except",
+            options: [
+                { key: "a", text: "maxillary first molar" },
+                { key: "b", text: "mandibular first molar" },
+                { key: "c", text: "maxillary second molar" },
+                { key: "d", text: "mandibular second molar" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - mandibular first molar): الضرس الأول السفلي اللبني هو السن الوحيد الذي لا يشبه أي سن دائم."
+        },
+        {
+            id: 31,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "31- which of the following primary molars teeth doesn't resemble any other teeth in either permanent and deciduous dentition.",
+            options: [
+                { key: "a", text: "maxillary first molar" },
+                { key: "b", text: "mandibular first molar" },
+                { key: "c", text: "maxillary second molar" },
+                { key: "d", text: "mandibular second molar" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - mandibular first molar): الضرس الأول السفلي اللبني لا يشبه أي سن في كلا الطقمين (اللبني والدائم)."
+        },
+        {
+            id: 32,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "32- the tooth that resemble the permanent mandibular first molar is.......... and the tooth that resemble the permanent maxillary first molar is.... respectively",
+            options: [
+                { key: "a", text: "primary mandibular 2nd molar & primary maxillary 2nd molar" },
+                { key: "b", text: "primary maxillary 2nd molar & primary mandibular 2nd molar" },
+                { key: "c", text: "primary mandibular 1st molar & primary maxillary 1st molar" },
+                { key: "d", text: "primary maxillary 1st molar & primary mandibular 1st molar" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a): الضرس الثاني السفلي اللبني يشبه الأول السفلي الدائم، والثاني العلوي اللبني يشبه الأول العلوي الدائم."
+        },
+        {
+            id: 33,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "33- the maxillary primary first molar is like a premolars due to the following except",
+            options: [
+                { key: "a", text: "has two prominent mesial cusps" },
+                { key: "b", text: "mesial cusps form a transverse ridge" },
+                { key: "c", text: "distal cusps is greatly diminished." },
+                { key: "d", text: "has a two roots like upper 1st premolar" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d): الضرس الأول العلوي اللبني يمتلك 3 جذور (مثل الأضراس العلوية) وليس جذرين مثل الضاحك الأول."
+        },
+        {
+            id: 34,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "34- the outline of primary mandibular first molar that is convex and overhang the cervical line is..........",
+            options: [
+                { key: "a", text: "mesial" },
+                { key: "b", text: "occlusal" },
+                { key: "c", text: "distal" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - distal): الحافة الديستال (distal outline) للضرس الأول السفلي اللبني تكون محدبة وتبرز فوق خط العنق."
+        },
+        {
+            id: 35,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "35- the cervical line of both primary first molars are convex toward the root with depth of curvature give the crown appearance to being offset toward",
+            options: [
+                { key: "a", text: "mesial" },
+                { key: "b", text: "cervical" },
+                { key: "c", text: "distal" },
+                { key: "d", text: "occlusal" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - mesial): انحناء خط العنق في الأضراس الأولى اللبنية يعطي التاج مظهراً منزاحاً نحو الميزيال."
+        },
+        {
+            id: 36,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "36- the cervical line offset toward the mesial in",
+            options: [
+                { key: "a", text: "upper D" },
+                { key: "b", text: "upper E" },
+                { key: "c", text: "lower D" },
+                { key: "d", text: "both (a & b / upper D & lower D)" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d): وفقاً لمفتاح الإجابات في الملف، الإجابة المعتمدة هي d."
+        },
+        {
+            id: 37,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "37- the high of contour of lingual surface of deciduous molars is present at........",
+            options: [
+                { key: "a", text: "cervical third" },
+                { key: "b", text: "middle third." },
+                { key: "c", text: "junction between cervical and middle third" },
+                { key: "d", text: "junction between occlusal and middle third" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c): أعلى نقطة تحدب على السطح اللساني للأضراس اللبنية تقع عند التقاطع بين الثلث العنقي والثلث الأوسط."
+        },
+        {
+            id: 38,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "38- from proximal surfaces; the mesiolingual cusp of maxillary first primary molar is...............than mesiobuccal cusp while in the mandibular primary first molar the mesiolingual cusp is....than mesiobuccal cusp",
+            options: [
+                { key: "a", text: "longer - shorter" },
+                { key: "b", text: "longer - longer" },
+                { key: "c", text: "shorter - longer" },
+                { key: "d", text: "shorter - shorter" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - longer - shorter): في العلوي الحدبة اللسانية أطول من الخدية، بينما في السفلي الحدبة اللسانية أقصر من الخدية."
+        },
+        {
+            id: 39,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "39- from occlusal aspect the geometric outline of maxillary primary first molar is While that of mandibular primary molar is",
+            options: [
+                { key: "a", text: "rhomboid - pentagonal" },
+                { key: "b", text: "rectangular - rectangular" },
+                { key: "c", text: "pentagonal - rhomboid" },
+                { key: "d", text: "both (c & d)" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d): وفقاً لمفتاح الإجابات في الملف، الإجابة المعتمدة هي d."
+        },
+        {
+            id: 40,
+            section: "lec2",
+            sectionName: "المحاضرة الثانية",
+            q: "40- in the primary mandibular molars; the largest cusp is............. While the smallest cusp is.....",
+            options: [
+                { key: "a", text: "mesiolingual cusp & distolingual cusp" },
+                { key: "b", text: "mesiobuccal cusp & distolingual cusp" },
+                { key: "c", text: "mesiolingual cusp and distobuccal cusp" },
+                { key: "d", text: "mesiobuccal cusp & distobuccal cusp" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b): في الأضراس السفلية اللبنية أكبر حدبة هي الـ mesiobuccal وأصغر حدبة هي الـ distolingual."
+        },
+
+        // المحاضرة الثالثة (Ridges, Pits, Second Molars & Clinical Notes: Q41 - Q60)
+        {
+            id: 41,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "41- in the primary maxillary molars; the largest cusp is... While the smallest cusp is............",
+            options: [
+                { key: "a", text: "mesiolingual cusp & distolingual cusp" },
+                { key: "b", text: "mesiobuccal cusp & distolingual cusp" },
+                { key: "c", text: "mesiolingual cusp and distobuccal cusp" },
+                { key: "d", text: "mesiobuccal cusp & distobuccal cusp" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a): في الأضراس العلوية اللبنية أكبر حدبة هي الـ mesiolingual وأصغر حدبة هي الـ distolingual."
+        },
+        {
+            id: 42,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "42- which of the following deciduous molars has both transverse and oblique ridge",
+            options: [
+                { key: "a", text: "maxillary first molar" },
+                { key: "b", text: "mandibular first molar" },
+                { key: "c", text: "maxillary second molar" },
+                { key: "d", text: "mandibular second molar" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - maxillary first molar): الضرس الأول العلوي اللبني يحتوي على كل من الحافة المستعرضة (transverse) والمائلة (oblique ridge)."
+        },
+        {
+            id: 43,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "43- tooth that has a prominent transverse ridge with no oblique ridge on their occlusal surface",
+            options: [
+                { key: "a", text: "primary maxillary 1st molar" },
+                { key: "b", text: "primary maxillary 2nd molar" },
+                { key: "c", text: "primary mandibular 1st molar" },
+                { key: "d", text: "primary mandibular 2nd molar" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - primary mandibular 1st molar): الضرس الأول السفلي اللبني يحتوي على حافة مستعرضة بارزة دون وجود حافة مائلة."
+        },
+        {
+            id: 44,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "44- tooth which has a prominent transverse ridges on their occlusal surface include",
+            options: [
+                { key: "a", text: "primary maxillary 1st molar" },
+                { key: "b", text: "primary maxillary 2nd molar" },
+                { key: "c", text: "primary mandibular 1st molar" },
+                { key: "d", text: "primary mandibular 2nd molar" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - primary mandibular 1st molar): الإجابة المعتمدة في مفتاح إجابات الملف هي c."
+        },
+        {
+            id: 45,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "45- transverse ridges in mandibular first primary molar found between",
+            options: [
+                { key: "a", text: "lingual cusp ridge of distobuccal cusp & buccal cusp ridge of distolingual cusp" },
+                { key: "b", text: "lingual cusp ridge of mesiobuccal cusp & buccal cusp ridge of mesiolingual cusp" },
+                { key: "c", text: "lingual cusp ridge of distobuccal cusp & buccal cusp ridge of mesiolingual cusp" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b): تتكون الحافة المستعرضة في الضرس الأول السفلي اللبني من التقاء الحافة اللسانية للحدبة mesiobuccal والحافة الخدية للحدبة mesiolingual."
+        },
+        {
+            id: 46,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "46- transverse ridges in maxillary first primary molar found between",
+            options: [
+                { key: "a", text: "lingual cusp ridge of distobuccal cusp & buccal cusp ridge of distolingual cusp" },
+                { key: "b", text: "lingual cusp ridge of mesiobuccal cusp & buccal cusp ridge of mesiolingual cusp" },
+                { key: "c", text: "lingual cusp ridge of distobuccal cusp & buccal cusp ridge of mesiolingual cusp" },
+                { key: "d", text: "non of the above." }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b): الحافة المستعرضة في الضرس الأول العلوي اللبني تمتد بين حدبتي الـ mesiobuccal والـ mesiolingual."
+        },
+        {
+            id: 47,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "47- oblique ridges in maxillary first primary molar found between",
+            options: [
+                { key: "a", text: "lingual cusp ridge of distobuccal cusp & buccal cusp ridge of distolingual cusp" },
+                { key: "b", text: "lingual cusp ridge of mesiobuccal cusp & buccal cusp ridge of mesiolingual cusp" },
+                { key: "c", text: "lingual cusp ridge of distobuccal cusp & buccal cusp ridge of mesiolingual cusp" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c): الحافة المائلة (oblique ridge) تمتد بين حدبة الـ distobuccal وحدبة الـ mesiolingual."
+        },
+        {
+            id: 48,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "48- the central pit (or fossa) of primary mandibular first molar is",
+            options: [
+                { key: "a", text: "located at the center" },
+                { key: "b", text: "shifted mesially" },
+                { key: "c", text: "shifted distally" },
+                { key: "d", text: "either of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - shifted distally): الحفرة المركزية في الضرس الأول السفلي اللبني تكون منزاحة نحو الديستال."
+        },
+        {
+            id: 49,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "49- which of the following pit is not present on the occlusal surface of primary mandibular first molar",
+            options: [
+                { key: "a", text: "mesial" },
+                { key: "b", text: "central" },
+                { key: "c", text: "distal" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "c",
+            explanation: "الإجابة الصحيحة (c - distal): لا توجد حفرة ديستال (distal pit) على سطح الإطباق للضرس الأول السفلي اللبني."
+        },
+        {
+            id: 50,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "50- which of the following pit is not present on the occlusal surface of primary maxillary first molar",
+            options: [
+                { key: "a", text: "mesial" },
+                { key: "b", text: "central" },
+                { key: "c", text: "distal" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - non of the above): جميع الحفر (mesial, central, distal) موجودة في الضرس الأول العلوي اللبني."
+        },
+        {
+            id: 51,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "51- the buccal cusps of maxillary and mandibular primary second molars are equal.",
+            options: [
+                { key: "a", text: "true like permanent first molar" },
+                { key: "b", text: "true unlike permanent first molar" },
+                { key: "c", text: "false like permanent first molar" },
+                { key: "d", text: "false unlike permanent first molar" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - true unlike permanent first molar): الحدبات الخدية في الأضراس الثانية اللبنية متساوية تقريباً على عكس الضرس الأول الدائم."
+        },
+        {
+            id: 52,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "52- cusp of Carabelli occurs with sufficient frequency to be considered normal in which of the following",
+            options: [
+                { key: "a", text: "primary maxillary first molar" },
+                { key: "b", text: "primary maxillary second molar" },
+                { key: "c", text: "primary mandibular first molar" },
+                { key: "d", text: "primary mandibular second molar" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - primary maxillary second molar): حدبة كارابيلي تظهر بشكل طبيعي وشائع في الضرس الثاني العلوي اللبني."
+        },
+        {
+            id: 53,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "53- is it's a dental situation in which rootless teeth present in oral cavity of newborn",
+            options: [
+                { key: "a", text: "prenatal teeth" },
+                { key: "b", text: "neonatal teeth" },
+                { key: "c", text: "pre-deciduous teeth" },
+                { key: "d", text: "all of the above" }
+            ],
+            answer: "d",
+            explanation: "الإجابة الصحيحة (d - all of the above): الإجابة المعتمدة في مفتاح إجابات الملف هي d."
+        },
+        {
+            id: 54,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "54- When viewed occlusally, a primary mandibular second molar closely resembles which of the following mandibular teeth",
+            options: [
+                { key: "a", text: "permanent second molar" },
+                { key: "b", text: "permanent first molar" },
+                { key: "c", text: "second premolar" },
+                { key: "d", text: "primary first molar" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - permanent first molar): عند النظر من السطح الطاحن، يشبه الضرس الثاني السفلي اللبني الضرس الأول السفلي الدائم."
+        },
+        {
+            id: 55,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "55- the largest mesiodistal diameter in primary dentition is",
+            options: [
+                { key: "a", text: "mandibular first molar" },
+                { key: "b", text: "mandibular second molar" },
+                { key: "c", text: "maxillary first molar" },
+                { key: "d", text: "maxillary second molar" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a): الإجابة المعتمدة في مفتاح إجابات الملف (صفحة 8) هي a."
+        },
+        {
+            id: 56,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "56- which of the following has the maximum faciolingual diameter of the crown",
+            options: [
+                { key: "a", text: "deciduous maxillary 2nd molar" },
+                { key: "b", text: "deciduous mandibular 2nd molar" },
+                { key: "c", text: "deciduous mandibular 1st molar" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - deciduous maxillary 2nd molar): الضرس الثاني العلوي اللبني يمتلك أكبر بُعد faciolingual في الأسنان اللبنية."
+        },
+        {
+            id: 57,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "57- The primary teeth that present the most outstanding morpholgic deviations from permanent teeth are",
+            options: [
+                { key: "a", text: "central inciosr" },
+                { key: "b", text: "mandibular 1st molar" },
+                { key: "c", text: "canine" },
+                { key: "d", text: "non of the above" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - mandibular 1st molar): الضرس الأول السفلي اللبني هو الأكثر اختلافاً في شكله عن الأسنان الدائمة."
+        },
+        {
+            id: 58,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "58- In the majority of situations, that first deciduous tooth to erupt is the:",
+            options: [
+                { key: "a", text: "mandibular central incisors" },
+                { key: "b", text: "maxillary central incisors" },
+                { key: "c", text: "maxillary second molar" },
+                { key: "d", text: "mandibular first molar" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - mandibular central incisors): أول سن لبني يبزغ في الفم هو القاطع المركزي السفلي."
+        },
+        {
+            id: 59,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "59- With respect to their permanent successors the sum of the mesidodistal diameters of the first and second decidous molars is",
+            options: [
+                { key: "a", text: "less" },
+                { key: "b", text: "greater" },
+                { key: "c", text: "same" },
+                { key: "d", text: "not related" }
+            ],
+            answer: "b",
+            explanation: "الإجابة الصحيحة (b - greater): مجموع عرض الأضراس اللبنية أكبر من عرض الضواحك الدائمة التي تحل محلها (وهذا ما يصنع Leeway space)."
+        },
+        {
+            id: 60,
+            section: "lec3",
+            sectionName: "المحاضرة الثالثة",
+            q: "60- Which among the following is NOT a common finding of the decidous dentition?",
+            options: [
+                { key: "a", text: "tight contacts and no spacing" },
+                { key: "b", text: "shallow overjet and overbite" },
+                { key: "c", text: "flush terminal plane" },
+                { key: "d", text: "ovoid arch form" }
+            ],
+            answer: "a",
+            explanation: "الإجابة الصحيحة (a - tight contacts): من الطبيعي في الأسنان اللبنية وجود مسافات (spacing) بينها وليس تماساً ضيقاً (tight contacts)."
+        }
+    ];
+
+    const SECTIONS = [
+        { id: "lec1", title: "المحاضرة الأولى", desc: "الأسئلة من 1 إلى 20 (الصفات العامة للأسنان اللبنية)" },
+        { id: "lec2", title: "المحاضرة الثانية", desc: "الأسئلة من 21 إلى 40 (البزوغ والمسافات وتشريح الأضراس)" },
+        { id: "lec3", title: "المحاضرة الثالثة", desc: "الأسئلة من 41 إلى 60 (الحواف والحفر والأضراس الثانية)" },
+        { id: "all", title: "كل المحاضرات", desc: "جميع الأسئلة (60 سؤالاً) بترتيب عشوائي واختيارات ملخبطة", isAll: true },
+        { id: "mistakes", title: "أخطائي", desc: "مراجعة الأسئلة التي أجبت عليها بشكل خاطئ فقط", isMistakes: true }
+    ];
+
+    const STORAGE_KEY = "dental_morphology_deciduous_v1";
+
+    // State
+    let state = loadState();
+    let currentSectionId = null;
+    let activeQuestions = []; // Array of { ...rawQ, shuffledOptions: [...] }
+    let currentIndex = 0;
+
+    function loadState() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                return JSON.parse(saved);
+            }
+        } catch (e) {}
+        return {
+            answers: {}, // { [qId]: { selectedKey: 'a', isCorrect: true/false } }
+            mistakes: [] // array of qIds
+        };
+    }
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHomeStats();
+    }
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // UI Helpers
+    function updateHomeStats() {
+        const total = RAW_QUESTIONS.length;
+        const answeredIds = Object.keys(state.answers);
+        const answeredCount = answeredIds.length;
+        const correctCount = answeredIds.filter(id => state.answers[id].isCorrect).length;
+        const mistakesCount = state.mistakes.length;
+        const percent = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+        document.getElementById("totalQuestionsCount").textContent = total;
+        document.getElementById("totalAnsweredCount").textContent = answeredCount;
+        document.getElementById("totalCorrectCount").textContent = correctCount;
+        document.getElementById("totalMistakesCount").textContent = mistakesCount;
+        document.getElementById("overallPercent").textContent = percent + "%";
+
+        renderSectionsGrid();
+    }
+
+    function renderSectionsGrid() {
+        const grid = document.getElementById("sectionsGrid");
+        grid.innerHTML = "";
+
+        SECTIONS.forEach(sec => {
+            let qs = [];
+            if (sec.id === "all") {
+                qs = RAW_QUESTIONS;
+            } else if (sec.id === "mistakes") {
+                qs = RAW_QUESTIONS.filter(q => state.mistakes.includes(q.id));
+            } else {
+                qs = RAW_QUESTIONS.filter(q => q.section === sec.id);
+            }
+
+            const total = qs.length;
+            const answered = qs.filter(q => state.answers[q.id]).length;
+            const correct = qs.filter(q => state.answers[q.id] && state.answers[q.id].isCorrect).length;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            const card = document.createElement("div");
+            card.className = "section-card" + (sec.isAll ? " all-card" : "") + (sec.isMistakes ? " mistakes-card" : "");
+            card.onclick = () => startSection(sec.id);
+
+            card.innerHTML = `
+                <div>
+                    <div class="card-header">
+                        <div class="card-title">${sec.title}</div>
+                        <span class="badge">${total} سؤال</span>
+                    </div>
+                    <div class="card-desc">${sec.desc}</div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-info">
+                        <span>تم حل: ${answered} / ${total}</span>
+                        <span>صحيح: ${correct}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function startSection(sectionId) {
+        currentSectionId = sectionId;
+        const sec = SECTIONS.find(s => s.id === sectionId);
+        document.getElementById("currentSectionTitle").textContent = sec.title;
+
+        let list = [];
+        if (sectionId === "all") {
+            list = shuffleArray(RAW_QUESTIONS);
+        } else if (sectionId === "mistakes") {
+            list = shuffleArray(RAW_QUESTIONS.filter(q => state.mistakes.includes(q.id)));
+        } else {
+            list = RAW_QUESTIONS.filter(q => q.section === sectionId);
+        }
+
+        // Shuffle options for EVERY question every time you enter a section
+        activeQuestions = list.map(q => ({
+            ...q,
+            shuffledOptions: shuffleArray(q.options)
+        }));
+
+        currentIndex = 0;
+
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("resultView").style.display = "none";
+        document.getElementById("quizView").style.display = "block";
+
+        if (activeQuestions.length === 0) {
+            document.getElementById("quizContent").style.display = "none";
+            document.getElementById("emptyMistakes").style.display = "block";
+        } else {
+            document.getElementById("quizContent").style.display = "block";
+            document.getElementById("emptyMistakes").style.display = "none";
+            renderCurrentQuestion();
+        }
+    }
+
+    function renderCurrentQuestion() {
+        if (activeQuestions.length === 0) return;
+
+        const q = activeQuestions[currentIndex];
+        const total = activeQuestions.length;
+        const userAns = state.answers[q.id];
+
+        document.getElementById("questionCounter").textContent = `سؤال ${currentIndex + 1} من ${total}`;
+        document.getElementById("qOriginalNum").textContent = `سؤال الملف #${q.id}`;
+        document.getElementById("qSectionTag").textContent = q.sectionName;
+        document.getElementById("qText").textContent = q.q;
+        document.getElementById("jumpInput").max = total;
+        document.getElementById("jumpInput").value = "";
+
+        const optionsList = document.getElementById("optionsList");
+        optionsList.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+        q.shuffledOptions.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+
+            if (userAns) {
+                btn.disabled = true;
+                if (opt.key === q.answer) {
+                    btn.classList.add("correct");
+                } else if (opt.key === userAns.selectedKey && !userAns.isCorrect) {
+                    btn.classList.add("wrong");
+                }
+            } else {
+                btn.onclick = () => selectAnswer(q, opt.key);
+            }
+            optionsList.appendChild(btn);
+        });
+
+        const expBox = document.getElementById("explanationBox");
+        if (userAns) {
+            document.getElementById("explanationText").textContent = q.explanation;
+            expBox.classList.add("show");
+        } else {
+            expBox.classList.remove("show");
+        }
+
+        document.getElementById("prevBtn").disabled = currentIndex === 0;
+        document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+    }
+
+    function selectAnswer(q, selectedKey) {
+        const isCorrect = (selectedKey === q.answer);
+        state.answers[q.id] = { selectedKey, isCorrect };
+
+        if (!isCorrect) {
+            if (!state.mistakes.includes(q.id)) {
+                state.mistakes.push(q.id);
+            }
+        } else {
+            // Remove from mistakes if answered correctly now
+            state.mistakes = state.mistakes.filter(id => id !== q.id);
+        }
+
+        saveState();
+        renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIndex < activeQuestions.length - 1) {
+            currentIndex++;
+            renderCurrentQuestion();
+        }
+    }
+
+    function jumpToQuestion() {
+        const val = parseInt(document.getElementById("jumpInput").value, 10);
+        if (!isNaN(val) && val >= 1 && val <= activeQuestions.length) {
+            currentIndex = val - 1;
+            renderCurrentQuestion();
+        } else {
+            alert(`من فضلك أدخل رقماً صحيحاً بين 1 و ${activeQuestions.length}`);
+        }
+    }
+
+    function showSectionResult() {
+        const total = activeQuestions.length;
+        if (total === 0) return;
+
+        let correct = 0;
+        let wrong = 0;
+        let unanswered = 0;
+
+        activeQuestions.forEach(q => {
+            const ans = state.answers[q.id];
+            if (!ans) unanswered++;
+            else if (ans.isCorrect) correct++;
+            else wrong++;
+        });
+
+        const percent = Math.round((correct / total) * 100);
+        let grade = "F";
+        let gradeClass = "grade-F";
+        let msg = "تحتاج لمراجعة الأسئلة مرة أخرى والمحاولة مجدداً.";
+
+        if (percent >= 90) {
+            grade = "A";
+            gradeClass = "grade-A";
+            msg = "ممتاز جداً! أداء رائع، استمر على هذا المستوى.";
+        } else if (percent >= 80) {
+            grade = "B";
+            gradeClass = "grade-B";
+            msg = "جيد جداً! يمكنك الوصول للعلامة الكاملة بمراجعة أخطائك.";
+        } else if (percent >= 65) {
+            grade = "C";
+            gradeClass = "grade-C";
+            msg = "جيد، راجع قسم أخطائي لتثبيت المعلومات.";
+        } else if (percent >= 50) {
+            grade = "D";
+            gradeClass = "grade-D";
+            msg = "مقبول، ينصح بمراجعة المحاضرة جيداً.";
+        }
+
+        const sec = SECTIONS.find(s => s.id === currentSectionId);
+        document.getElementById("resultSectionTitle").textContent = `نتيجة: ${sec.title}`;
+        const gEl = document.getElementById("resultGrade");
+        gEl.textContent = grade;
+        gEl.className = `grade-circle ${gradeClass}`;
+        document.getElementById("resultPercent").textContent = `${percent}%`;
+        document.getElementById("resultMessage").textContent = msg;
+        document.getElementById("resCorrect").textContent = correct;
+        document.getElementById("resWrong").textContent = wrong;
+        document.getElementById("resUnanswered").textContent = unanswered;
+
+        document.getElementById("quizView").style.display = "none";
+        document.getElementById("resultView").style.display = "block";
+    }
+
+    function backToQuiz() {
+        document.getElementById("resultView").style.display = "none";
+        document.getElementById("quizView").style.display = "block";
+    }
+
+    function goHome() {
+        document.getElementById("quizView").style.display = "none";
+        document.getElementById("resultView").style.display = "none";
+        document.getElementById("homeView").style.display = "block";
+        updateHomeStats();
+    }
+
+    function clearAllData() {
+        if (confirm("هل أنت متأكد من رغبتك في مسح جميع الإجابات وسجل الأخطاء والبدء من جديد؟")) {
+            state = { answers: {}, mistakes: [] };
+            saveState();
+            if (document.getElementById("quizView").style.display === "block") {
+                goHome();
+            }
+        }
+    }
+
+    // Enter key support for jump box
+    document.getElementById("jumpInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            jumpToQuestion();
+        }
+    });
+
+    // Init
+    updateHomeStats();
+</script>
+</body>
+</html>
